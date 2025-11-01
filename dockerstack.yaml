@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  frontend:
+    image: prraneth2812/ekart3:latest
+    ports:
+      - "8080:8070"
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+    networks:
+      - webnet
+networks:
+  webnet:
+    driver: overlay
